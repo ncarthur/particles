@@ -5,7 +5,7 @@
 #include <raymath.h>
 #include <stdint.h>
 
-#define TARGET_FPS 60
+#define TARGET_FPS 200
 
 #define WIDTH  800
 #define HEIGHT 600
@@ -44,6 +44,8 @@ int main(int argc, char **argv)
 
     InitWindow(WIDTH, HEIGHT, "particles");
 
+    float delta = GetFrameTime();
+
     Particle ps[num_particles];
     for (int i = 0; i < num_particles; ++i) {
         Particle *p = &ps[i];
@@ -59,10 +61,9 @@ int main(int argc, char **argv)
         };
     }
 
-
     while(!WindowShouldClose()) {
 
-        float delta = GetFrameTime();
+        delta = GetFrameTime();
 
         for (int i = 0; i < num_particles; ++i) {
             Particle *p = &ps[i];
@@ -86,8 +87,8 @@ int main(int argc, char **argv)
                 p->vel.y = -p->vel.y;
             }
 
-            p->vel.x += force_x;
-            p->vel.y += force_y;
+            p->vel.x = force_x + p->vel.x;
+            p->vel.y = force_y + p->vel.y;
         }
 
         BeginDrawing();
@@ -97,6 +98,10 @@ int main(int argc, char **argv)
             DrawCircleV(p.pos, p.rad, p.col);
         }
         EndDrawing();
+
+        if (IsKeyPressed(KEY_S)) {
+            TakeScreenshot("particles.png");
+        }
     }
 
     CloseWindow();
