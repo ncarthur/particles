@@ -1,3 +1,5 @@
+#+STARTUP: inlineimages
+
 * Particles
 
 #+CAPTION: Particles
@@ -7,6 +9,10 @@ I made this with [[https://github.com/raysan5/raylib][raylib]].
 
 * Compile and Run
 
+If you want to run this program, you will have to clone, compile and install [[https://github.com/raysan5/raylib][raylib]], then modify =build.sh= to point to your installation of raylib.  This build script points to my local installation, therefore you will need to modify it to your needs.
+
 #+BEGIN_SRC bash
 ./build.sh && ./main
 #+END_SRC
+
+(This shows a usage message.)
