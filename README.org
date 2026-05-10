@@ -2,7 +2,7 @@
 
 * Particles
 
-#+CAPTION: Particles
+#+CAPTION: Particles moving in space
 [[./particles.png]]
 
 I made this with [[https://github.com/raysan5/raylib][raylib]].
