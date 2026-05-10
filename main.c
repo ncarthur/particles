@@ -46,9 +46,9 @@ int main(int argc, char **argv)
 
     float delta = GetFrameTime();
 
-    Particle ps[num_particles];
+    Particle *ps = (Particle *)calloc(num_particles, sizeof(Particle));
     for (int i = 0; i < num_particles; ++i) {
-        Particle *p = &ps[i];
+        Particle *p = ps[i];
         p->col = PTCL_COLOR;
         p->rad = particle_rad;
         p->pos = (Vector2) {
@@ -66,7 +66,7 @@ int main(int argc, char **argv)
         delta = GetFrameTime();
 
         for (int i = 0; i < num_particles; ++i) {
-            Particle *p = &ps[i];
+            Particle *p = ps[i];
 
             p->pos.x = p->vel.x * delta + p->pos.x;
             p->pos.y = p->vel.y * delta + p->pos.y;
@@ -95,7 +95,7 @@ int main(int argc, char **argv)
         DrawRectangle(0, 0, WIDTH, HEIGHT, (Color){ 0, 0, 0, (uint8_t)(shading_factor*255) });
         for (int i = 0; i < num_particles; ++i) {
             Particle p = ps[i];
-            DrawCircleV(p.pos, p.rad, p.col);
+            DrawCircleV(p->pos, p->rad, p->col);
         }
         EndDrawing();
 
@@ -105,6 +105,7 @@ int main(int argc, char **argv)
     }
 
     CloseWindow();
+    free(ps);
 
     return 0;
 }
