@@ -46,9 +46,9 @@ int main(int argc, char **argv)
 
     float delta = GetFrameTime();
 
-    Particle *ps = (Particle *)calloc(num_particles, sizeof(Particle));
+    Particle ps[num_particles];
     for (int i = 0; i < num_particles; ++i) {
-        Particle *p = ps[i];
+        Particle *p = &ps[i];
         p->col = PTCL_COLOR;
         p->rad = particle_rad;
         p->pos = (Vector2) {
@@ -66,7 +66,7 @@ int main(int argc, char **argv)
         delta = GetFrameTime();
 
         for (int i = 0; i < num_particles; ++i) {
-            Particle *p = ps[i];
+            Particle *p = &ps[i];
 
             p->pos.x = p->vel.x * delta + p->pos.x;
             p->pos.y = p->vel.y * delta + p->pos.y;
@@ -91,13 +91,17 @@ int main(int argc, char **argv)
             p->vel.y = force_y + p->vel.y;
         }
 
+        //////////////////////////////////////////////////
+
         BeginDrawing();
-        DrawRectangle(0, 0, WIDTH, HEIGHT, (Color){ 0, 0, 0, (uint8_t)(shading_factor*255) });
-        for (int i = 0; i < num_particles; ++i) {
-            Particle p = ps[i];
-            DrawCircleV(p->pos, p->rad, p->col);
-        }
+            DrawRectangle(0, 0, WIDTH, HEIGHT, (Color){ 0, 0, 0, (uint8_t)(shading_factor*255) });
+            for (int i = 0; i < num_particles; ++i) {
+                Particle p = ps[i];
+                DrawCircleV(p.pos, p.rad, p.col);
+            }
         EndDrawing();
+
+        //////////////////////////////////////////////////
 
         if (IsKeyPressed(KEY_S)) {
             TakeScreenshot("particles.png");
@@ -105,7 +109,6 @@ int main(int argc, char **argv)
     }
 
     CloseWindow();
-    free(ps);
 
     return 0;
 }
